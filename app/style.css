@@ -1,0 +1,128 @@
+/* The Verdict Ledger — warm editorial paper. Serif headlines, ink text, one vermilion accent. No external loads. */
+:root{
+  --paper:#f6f1e5; --paper-2:#efe8d6; --ink:#211d18; --ink-soft:#5c554a;
+  --rule:#d8cdb4; --accent:#b3341f; --accent-soft:#f3ddd2;
+  --real:#1e6b3a; --good:#8a6d00; --wait:#8a5a00; --fake:#8c1d1d;
+  --card:#fffdf6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.55;
+  background-image:radial-gradient(ellipse at top,rgba(179,52,31,.05),transparent 60%)}
+a{color:var(--accent)}
+.masthead{max-width:1080px;margin:0 auto;padding:26px 20px 10px;border-bottom:3px double var(--ink)}
+.mast-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.masthead h1{font-size:clamp(44px,8vw,84px);line-height:.95;margin:18px 0 8px;font-weight:900;letter-spacing:-.02em}
+.masthead h1::after{content:"";display:block;height:6px;background:var(--accent);margin-top:14px;width:120px}
+.tagline{font-size:clamp(17px,2.4vw,21px);font-style:italic;color:var(--ink-soft);max-width:760px;margin:0 0 16px}
+.tagline strong{color:var(--ink);font-style:normal}
+.mast-nav{display:flex;gap:18px;flex-wrap:wrap;padding:10px 0 14px;
+  font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;letter-spacing:.06em}
+.mast-nav a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px}
+.mast-nav a:hover{color:var(--accent)}
+
+main{max-width:1080px;margin:0 auto;padding:0 20px 40px}
+.kicker{font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:28px 0 6px}
+h2.section{font-size:clamp(28px,4.5vw,40px);line-height:1.05;margin:0 0 6px}
+.section-sub{color:var(--ink-soft);font-style:italic;margin:0 0 20px;max-width:720px}
+
+/* hero — Deal of the Weekend */
+.hero{border:2px solid var(--ink);background:var(--card);padding:26px 28px;margin:18px 0 10px;position:relative}
+.hero .stamp{font-size:15px}
+.hero h3{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:12px 0 8px}
+.hero .lede{font-size:19px;font-style:italic;color:var(--ink-soft);margin:0 0 16px;max-width:680px}
+.hero .prices{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:6px 0 14px}
+.price-now{font-size:44px;font-weight:900}
+.price-was{font-size:22px;color:var(--ink-soft);text-decoration:line-through}
+.price-off{font-family:'Helvetica Neue',Arial,sans-serif;font-weight:700;background:var(--accent);color:#fff;padding:4px 10px;border-radius:2px;font-size:15px}
+.hero .meta{font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;color:var(--ink-soft)}
+.hero .actions{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;padding:11px 20px;
+  font-family:'Helvetica Neue',Arial,sans-serif;font-size:14px;font-weight:700;letter-spacing:.04em;border-radius:2px}
+.btn:hover{background:var(--accent)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{color:var(--accent);border-color:var(--accent)}
+
+/* verdict stamps */
+.stamp{display:inline-block;font-family:'Helvetica Neue',Arial,sans-serif;font-weight:900;letter-spacing:.12em;
+  font-size:13px;padding:5px 10px;border:2.5px solid currentColor;border-radius:3px;text-transform:uppercase;
+  transform:rotate(-1.5deg);background:rgba(255,255,255,.6)}
+.stamp.real{color:var(--real)} .stamp.good{color:var(--good)}
+.stamp.wait{color:var(--wait)} .stamp.fake{color:var(--fake)}
+.stamp .sub{display:block;font-size:9px;letter-spacing:.2em;font-weight:700}
+
+/* toolbar */
+.toolbar{position:sticky;top:0;z-index:20;background:var(--paper);border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);padding:12px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:26px}
+.toolbar input[type=search]{flex:1 1 220px;padding:10px 12px;font:inherit;font-size:15px;background:var(--card);
+  border:1.5px solid var(--ink);border-radius:2px}
+.toolbar select{padding:10px 8px;font:inherit;font-size:14px;background:var(--card);border:1.5px solid var(--ink);border-radius:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-family:'Helvetica Neue',Arial,sans-serif;font-size:12.5px;padding:7px 12px;border:1.5px solid var(--ink);
+  border-radius:999px;background:transparent;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.count{font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;color:var(--ink-soft);margin-left:auto}
+
+/* verdict stream — story cards, NOT a table */
+.stream{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+@media (max-width:760px){.stream{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--rule);border-top:4px solid var(--ink);padding:20px 22px;display:flex;flex-direction:column}
+.card .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.card .cat{font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+.card h3{font-size:23px;line-height:1.15;margin:12px 0 4px}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--accent);text-decoration:underline}
+.evidence{font-style:italic;color:var(--ink-soft);margin:0 0 14px;font-size:16px}
+.evidence::before{content:"“"} .evidence::after{content:"”"}
+.price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:auto}
+.price-row .now{font-size:30px;font-weight:900}
+.price-row .was{font-size:17px;color:var(--ink-soft);text-decoration:line-through}
+.price-row .off{font-family:'Helvetica Neue',Arial,sans-serif;font-weight:700;color:var(--accent);font-size:14px}
+/* price-history bar: was → now, drawn from the cited was price */
+.history{margin:14px 0 4px}
+.history .bar{position:relative;height:8px;background:var(--paper-2);border:1px solid var(--rule);border-radius:4px}
+.history .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:4px}
+.history .bar b{position:absolute;right:-1px;top:-5px;width:3px;height:16px;background:var(--ink)}
+.history .labels{display:flex;justify-content:space-between;font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;color:var(--ink-soft);margin-top:5px}
+.history .atl{font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:700;color:var(--real);margin-top:4px}
+.card .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;
+  padding-top:12px;border-top:1px dashed var(--rule);font-family:'Helvetica Neue',Arial,sans-serif;font-size:12.5px;color:var(--ink-soft)}
+.card .foot a{font-weight:700}
+.note{font-size:15px;color:var(--ink-soft);margin:10px 0 0}
+
+/* detail view */
+.detail{margin-top:26px;background:var(--card);border:2px solid var(--ink);padding:28px}
+.detail .back{font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px}
+.detail h2{font-size:clamp(28px,4.5vw,40px);line-height:1.1;margin:14px 0 8px}
+.detail .lede{font-size:19px;font-style:italic;color:var(--ink-soft)}
+.detail dl{display:grid;grid-template-columns:170px 1fr;gap:6px 16px;margin:22px 0;
+  font-family:'Helvetica Neue',Arial,sans-serif;font-size:14px}
+.detail dt{color:var(--ink-soft);text-transform:uppercase;letter-spacing:.08em;font-size:12px;padding-top:2px}
+.detail dd{margin:0}
+.detail .actions{margin-top:18px}
+.empty{padding:40px 0;text-align:center;color:var(--ink-soft);font-style:italic;font-size:19px}
+.verdict-counts{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+.vcount{font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;border:1.5px solid var(--rule);background:var(--card);padding:8px 12px;border-radius:2px}
+.vcount b{font-size:18px}
+.vcount.real b{color:var(--real)} .vcount.good b{color:var(--good)} .vcount.wait b{color:var(--wait)} .vcount.fake b{color:var(--fake)}
+
+.colophon{max-width:1080px;margin:0 auto;padding:26px 20px 60px;border-top:3px double var(--ink)}
+.colophon h2{font-size:26px;margin:0 0 8px}
+.colophon p{max-width:780px;color:var(--ink-soft)}
+.colophon .sources{font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;line-height:1.7}
+.colophon .fineprint{font-size:13px}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  .masthead{padding:18px 14px 8px}
+  main{padding:0 14px 30px}
+  .hero{padding:18px}
+  .card{padding:16px}
+  .detail{padding:18px}
+  .detail dl{grid-template-columns:1fr;gap:2px}
+  .detail dd{margin-bottom:10px}
+  .toolbar{position:static}
+  .price-now{font-size:36px}
+}
